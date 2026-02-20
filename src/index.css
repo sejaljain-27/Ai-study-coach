@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --primary: #38bdf8;
+  --primary-glow: rgba(56, 189, 248, 0.3);
+  --secondary: #818cf8;
+  --secondary-glow: rgba(129, 140, 248, 0.3);
+  --accent: #2dd4bf;
+  --accent-glow: rgba(45, 212, 191, 0.3);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base Mesh Background Utility */
+.mesh-bg {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(at 0% 0%, hsla(210, 100%, 15%, 1) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, hsla(225, 100%, 15%, 1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(240, 100%, 15%, 1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(180, 100%, 10%, 1) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, hsla(200, 100%, 10%, 1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(220, 100%, 10%, 1) 0px, transparent 50%);
+}
+
+.glass-card {
+  @apply backdrop-blur-3xl bg-white/3 border border-white/10 rounded-3xl transition-all duration-500;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card:hover {
+  @apply bg-white/5 border-white/20;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glow-border-primary {
+  @apply border-primary/20 shadow-[0_0_30px_var(--primary-glow)];
+}
+
+.glow-border-secondary {
+  @apply border-secondary/20 shadow-[0_0_30px_var(--secondary-glow)];
+}
+
+.glow-border-accent {
+  @apply border-accent/20 shadow-[0_0_30px_var(--accent-glow)];
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-br from-primary via-secondary to-accent;
+}
+
+.heading-xl {
+  @apply text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-none uppercase;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/10 rounded-full hover:bg-primary/20 transition-colors;
+}
